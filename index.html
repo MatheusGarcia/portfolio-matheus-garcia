@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!--
+  Portfólio pessoal (Currículo Online) - Matheus Felipe Garcia
+  Atividade Prática - Fundamentos da Programação Web (UNINTER)
+  Modelo escolhido: Single Page Website com navegação por âncoras.
+  Tecnologias: HTML5, CSS3 puro e JavaScript puro (sem frameworks).
+-->
+<html lang="pt-BR">
+<head>
+  <!-- Codificação e responsividade: a viewport faz o site se adaptar ao celular -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio pessoal de Matheus Felipe Garcia, estudante de Ciência de Dados.">
+  <meta name="author" content="Matheus Felipe Garcia">
+  <title>Matheus Felipe Garcia | Portfólio</title>
+
+  <!-- Ícone da aba feito em SVG inline (sem arquivos externos) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>MG</text></svg>">
+
+  <!-- Folha de estilos própria -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!--
+    Script que aplica o tema salvo ANTES de a página ser desenhada,
+    evitando o "piscar" do tema claro quando o usuário prefere o escuro.
+  -->
+  <script>
+    (function () {
+      var tema = localStorage.getItem('tema');
+      if (!tema) {
+        tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Link de acessibilidade: permite pular direto para o conteúdo usando o teclado -->
+  <a class="pular-conteudo" href="#sobre">Pular para o conteúdo</a>
+
+  <!-- ===================== CABEÇALHO / MENU FIXO ===================== -->
+  <!-- O menu fica fixo no topo e visível em todas as seções -->
+  <header class="cabecalho" id="topo">
+    <nav class="nav container" aria-label="Menu principal">
+      <!-- Logo: leva de volta ao início da página -->
+      <a href="#sobre" class="logo" aria-label="Ir para o início">
+        <span class="logo-marca">MG</span>
+        <span class="logo-texto">Matheus Garcia</span>
+      </a>
+
+      <!-- Links de navegação por âncoras (cada href aponta para o id de uma seção) -->
+      <ul class="menu" id="menu">
+        <li><a href="#sobre" class="menu-link">Sobre mim</a></li>
+        <li><a href="#formacao" class="menu-link">Formação</a></li>
+        <li><a href="#portfolio" class="menu-link">Portfólio</a></li>
+        <li><a href="#contato" class="menu-link">Contato</a></li>
+      </ul>
+
+      <div class="nav-acoes">
+        <!-- Botão que alterna entre tema claro e escuro (controlado pelo JavaScript) -->
+        <button type="button" class="botao-tema" id="botao-tema" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+          <!-- Ícone de lua (aparece no tema claro) -->
+          <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <!-- Ícone de sol (aparece no tema escuro) -->
+          <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        </button>
+
+        <!-- Botão "hambúrguer": só aparece em telas pequenas e abre/fecha o menu -->
+        <button type="button" class="botao-menu" id="botao-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== SEÇÃO 1: SOBRE MIM ===================== -->
+    <section id="sobre" class="secao secao-sobre">
+      <div class="container sobre-grid">
+        <!-- Texto de apresentação -->
+        <div class="sobre-texto revelar">
+          <p class="etiqueta">Olá, eu sou</p>
+          <h1 class="titulo-principal">Matheus Felipe <span class="destaque">Garcia</span></h1>
+          <p class="subtitulo">Gestor de Projetos de TI · Estudante de Ciência de Dados</p>
+          <p class="apresentacao">
+            Tenho 14 anos de experiência em desenvolvimento de software, com passagem por programação,
+            análise de sistemas, Scrum Master e Product Owner. Hoje lidero uma equipe de 10 pessoas em um
+            sistema web de grande porte em Java e Oracle, para um cliente em Portugal, em regime 100% remoto.
+          </p>
+          <p class="apresentacao">
+            Faço a ponte entre negócio e tecnologia, e meu histórico com SQL e modelagem de dados me trouxe
+            à graduação em Ciência de Dados, para unir gestão e análise de dados na tomada de decisão.
+          </p>
+
+          <!-- Informações pessoais em lista de definição (termo + valor) -->
+          <dl class="info-pessoal">
+            <div><dt>Localização</dt><dd>João Pessoa/PB</dd></div>
+            <div><dt>Experiência</dt><dd>14 anos em software</dd></div>
+            <div><dt>Atuação</dt><dd>Remoto Brasil–Portugal</dd></div>
+          </dl>
+
+          <div class="botoes">
+            <a href="#portfolio" class="botao botao-primario">Ver meus trabalhos</a>
+            <a href="#contato" class="botao botao-secundario">Fale comigo</a>
+          </div>
+        </div>
+
+        <!-- Foto de perfil. Enquanto não houver foto, mostra as iniciais -->
+        <div class="sobre-foto revelar">
+          <div class="foto-moldura">
+            <!-- Para usar uma foto: salve em img/perfil.jpg e troque a div abaixo por:
+                 <img src="img/perfil.jpg" alt="Foto de Matheus Felipe Garcia"> -->
+            <div class="foto-iniciais" aria-hidden="true">MG</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hobbies em cartões pequenos -->
+      <div class="container">
+        <h2 class="titulo-bloco revelar">Hobbies e interesses</h2>
+        <ul class="hobbies revelar">
+          <li class="hobby">
+            <span class="hobby-icone" aria-hidden="true">🏍️</span>
+            <span>Fã de MotoGP, com o canal <a href="https://www.youtube.com/@RadarGP_BR" target="_blank" rel="noopener">RadarGP_BR</a> no YouTube, onde comento corridas, parte técnica e curiosidades</span>
+          </li>
+          <li class="hobby">
+            <span class="hobby-icone" aria-hidden="true">🌊</span>
+            <span>Curtir a praia com minha esposa</span>
+          </li>
+          <li class="hobby">
+            <span class="hobby-icone" aria-hidden="true">🚲</span>
+            <span>Andar de bicicleta na orla de João Pessoa</span>
+          </li>
+          <li class="hobby">
+            <span class="hobby-icone" aria-hidden="true">🔌</span>
+            <span>Entusiasta (e iniciante) de Arduino</span>
+          </li>
+        </ul>
+
+        <!-- Competências agrupadas por área, exibidas como etiquetas -->
+        <h2 class="titulo-bloco revelar">Competências</h2>
+        <div class="competencias revelar">
+          <div class="competencia-grupo">
+            <h3>Gestão</h3>
+            <ul class="tags">
+              <li>Gestão de projetos</li><li>Scrum</li><li>Product Ownership</li>
+              <li>Levantamento de requisitos</li><li>Stakeholders</li><li>Roadmap e priorização</li><li>ITIL 4</li>
+            </ul>
+          </div>
+          <div class="competencia-grupo">
+            <h3>Técnico</h3>
+            <ul class="tags">
+              <li>SQL</li><li>Oracle</li><li>SQL Server</li><li>PostgreSQL</li>
+              <li>Modelagem de dados</li><li>Java</li><li>Python</li><li>PHP</li>
+            </ul>
+          </div>
+          <div class="competencia-grupo">
+            <h3>Ferramentas</h3>
+            <ul class="tags">
+              <li>Jira</li><li>Figma</li><li>Power BI</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 2: FORMAÇÃO ===================== -->
+    <section id="formacao" class="secao secao-alternada">
+      <div class="container">
+        <header class="secao-cabecalho revelar">
+          <p class="etiqueta">Trajetória</p>
+          <h2 class="titulo-secao">Formação</h2>
+        </header>
+
+        <div class="formacao-grid">
+          <!-- Coluna 1: formação acadêmica em formato de linha do tempo -->
+          <article class="cartao revelar">
+            <h3 class="cartao-titulo">Formação acadêmica</h3>
+            <ol class="linha-tempo">
+              <li>
+                <span class="periodo">out/2025 – out/2027 (previsto)</span>
+                <strong>Graduação em Ciência de Dados</strong>
+                <span class="instituicao">Centro Universitário UNINTER</span>
+                <span class="status">Em andamento</span>
+              </li>
+              <li>
+                <span class="periodo">2013 – 2018</span>
+                <strong>Tecnólogo em Análise e Desenvolvimento de Sistemas</strong>
+                <span class="instituicao">UDESC</span>
+              </li>
+              <li>
+                <span class="periodo">2011 – 2012</span>
+                <strong>Técnico em Desenvolvimento de Sistemas</strong>
+                <span class="instituicao">SENAI</span>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Coluna 2: cursos complementares e certificações -->
+          <article class="cartao revelar">
+            <h3 class="cartao-titulo">Cursos e certificações</h3>
+            <ul class="lista-cursos">
+              <li><strong>Formação em Product Management</strong><span>PM3 · desde 2021</span></li>
+              <li><strong>ITIL 4 Foundation</strong><span>NBCC Academy · 2023</span></li>
+              <li><strong>Treinamento Scrum Master</strong><span>Hiflex Consultoria · 2017</span></li>
+              <li><strong>Java básico ao avançado</strong><span>Softmap Training · 2015</span></li>
+            </ul>
+          </article>
+
+          <!-- Coluna 3: idiomas com barra de nível.
+               O nível é definido pelo atributo data-nivel (0 a 100) e desenhado pelo JavaScript. -->
+          <article class="cartao revelar">
+            <h3 class="cartao-titulo">Idiomas</h3>
+            <ul class="idiomas">
+              <li>
+                <div class="idioma-linha"><span>Português</span><span class="idioma-nivel">Nativo</span></div>
+                <div class="barra"><div class="barra-preenchida" data-nivel="100"></div></div>
+              </li>
+              <li>
+                <div class="idioma-linha"><span>Inglês</span><span class="idioma-nivel">Intermediário</span></div>
+                <div class="barra"><div class="barra-preenchida" data-nivel="65"></div></div>
+                <small class="idioma-detalhe">Compreensão B2 · Conversação B1</small>
+              </li>
+              <li>
+                <div class="idioma-linha"><span>Espanhol</span><span class="idioma-nivel">Intermediário</span></div>
+                <div class="barra"><div class="barra-preenchida" data-nivel="50"></div></div>
+                <small class="idioma-detalhe">Compreensão B1</small>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 3: PORTFÓLIO ===================== -->
+    <section id="portfolio" class="secao">
+      <div class="container">
+        <header class="secao-cabecalho revelar">
+          <p class="etiqueta">Projetos</p>
+          <h2 class="titulo-secao">Portfólio</h2>
+          <p class="secao-descricao">Alguns trabalhos que já realizei. Clique para ver cada um.</p>
+        </header>
+
+        <!-- Grade de cartões de projeto. Cada cartão tem título, descrição, tecnologias e link -->
+        <div class="projetos-grid">
+          <article class="projeto revelar">
+            <div class="projeto-topo" aria-hidden="true">01</div>
+            <div class="projeto-corpo">
+              <h3>Conectar Mulheres — MVP</h3>
+              <p>Atividade extensionista do curso de Ciência de Dados (UNINTER), feita em dupla: aplicação web
+                mobile-first que dá acesso discreto a informação e à rede de apoio para mulheres em João Pessoa/PB.</p>
+              <ul class="tags"><li>Python</li><li>Flask</li><li>HTML</li><li>Mobile-first</li></ul>
+              <!-- target="_blank" abre o link em nova aba; rel="noopener" é uma boa prática de segurança -->
+              <div class="projeto-links">
+                <a href="https://conectar-mulheres-mvp.onrender.com" class="projeto-link" target="_blank" rel="noopener">Ver aplicação →</a>
+                <a href="https://github.com/MatheusGarcia/conectar-mulheres-mvp" class="projeto-link" target="_blank" rel="noopener">Código →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto revelar">
+            <div class="projeto-topo" aria-hidden="true">02</div>
+            <div class="projeto-corpo">
+              <h3>Portfólio pessoal</h3>
+              <p>Este site: currículo online feito com HTML5, CSS3 e JavaScript puros, com tema claro/escuro,
+                menu responsivo e formulário de contato validado.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+              <div class="projeto-links">
+                <a href="https://github.com/MatheusGarcia/portfolio-matheus-garcia" class="projeto-link" target="_blank" rel="noopener">Ver código no GitHub →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="projeto revelar">
+            <div class="projeto-topo" aria-hidden="true">03</div>
+            <div class="projeto-corpo">
+              <h3>Mais projetos no GitHub</h3>
+              <p>Outros estudos e protótipos que desenvolvi ficam publicados no meu perfil do GitHub.</p>
+              <ul class="tags"><li>GitHub</li></ul>
+              <div class="projeto-links">
+                <a href="https://github.com/MatheusGarcia" class="projeto-link" target="_blank" rel="noopener">Ver perfil →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SEÇÃO 4: CONTATO ===================== -->
+    <section id="contato" class="secao secao-alternada">
+      <div class="container contato-grid">
+        <!-- Informações de contato e redes sociais -->
+        <div class="contato-info revelar">
+          <p class="etiqueta">Vamos conversar</p>
+          <h2 class="titulo-secao">Contato</h2>
+          <p>Ficou com alguma dúvida ou quer propor um projeto? Envie uma mensagem pelo formulário ou pelas minhas redes.</p>
+          <ul class="redes">
+            <li><a href="mailto:matheusfelipe.garcia@gmail.com"><span class="rede-icone" aria-hidden="true">@</span>matheusfelipe.garcia@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/matheus-felipe-garcia-39368636" target="_blank" rel="noopener"><span class="rede-icone" aria-hidden="true">in</span>LinkedIn</a></li>
+            <li><a href="https://github.com/MatheusGarcia" target="_blank" rel="noopener"><span class="rede-icone" aria-hidden="true">GH</span>github.com/MatheusGarcia</a></li>
+          </ul>
+        </div>
+
+        <!--
+          Formulário de contato.
+          "novalidate" desliga a validação automática do navegador,
+          para que a validação seja feita pelo nosso JavaScript (requisito da atividade).
+        -->
+        <form class="formulario cartao revelar" id="form-contato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name">
+            <!-- Mensagem de erro do campo (preenchida pelo JavaScript) -->
+            <small class="erro" id="erro-nome" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="usuario@dominio.com" autocomplete="email">
+            <small class="erro" id="erro-email" aria-live="polite"></small>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem"></textarea>
+            <small class="erro" id="erro-mensagem" aria-live="polite"></small>
+          </div>
+
+          <button type="submit" class="botao botao-primario botao-largo">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container rodape-conteudo">
+      <!-- O ano é preenchido automaticamente pelo JavaScript -->
+      <p>© <span id="ano-atual">2026</span> Matheus Felipe Garcia. Feito com HTML, CSS e JavaScript.</p>
+      <a href="#sobre" class="voltar-topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DE CONFIRMAÇÃO ===================== -->
+  <!-- Fica escondido e é exibido pelo JavaScript após o envio simulado do formulário -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-caixa">
+      <div class="modal-icone" aria-hidden="true">✓</div>
+      <h3 id="modal-titulo">Mensagem enviada com sucesso!</h3>
+      <p>Obrigado pelo contato. Responderei o mais breve possível.</p>
+      <button type="button" class="botao botao-primario" id="modal-fechar">Fechar</button>
+    </div>
+  </div>
+
+  <!-- JavaScript no final do body para carregar depois do HTML -->
+  <script src="js/script.js"></script>
+</body>
+</html>

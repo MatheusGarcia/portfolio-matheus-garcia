@@ -1,0 +1,1057 @@
+/* ==========================================================================
+   Portfólio pessoal - Matheus Felipe Garcia
+   Folha de estilos em CSS3 puro (sem frameworks).
+   Organização:
+     1. Variáveis de tema (claro e escuro)
+     2. Reset e estilos base
+     3. Componentes reutilizáveis (container, botões, cartões)
+     4. Cabeçalho e menu
+     5. Seções: Sobre, Formação, Portfólio, Contato
+     6. Rodapé e modal
+     7. Animações
+     8. Responsividade (media queries)
+   ========================================================================== */
+
+/* ---------- 1. VARIÁVEIS DE TEMA ----------
+   As cores ficam em variáveis CSS. Para trocar o tema, o JavaScript muda o
+   atributo data-tema do <html>, e todas as cores mudam de uma vez. */
+:root {
+  --cor-fundo: #f7f8fc;
+  --cor-fundo-alt: #eef1f8;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1b2135;
+  --cor-texto-suave: #5b6478;
+  --cor-borda: #dfe3ee;
+  --cor-primaria: #2563eb;
+  --cor-primaria-escura: #1d4ed8;
+  --cor-secundaria: #0ea5a4;
+  --cor-erro: #dc2626;
+  --cor-sucesso: #16a34a;
+  --cor-cabecalho: rgba(247, 248, 252, 0.85);
+  --sombra: 0 10px 30px rgba(27, 33, 53, 0.08);
+  --sombra-forte: 0 18px 40px rgba(27, 33, 53, 0.16);
+
+  --raio: 16px;
+  --altura-cabecalho: 72px;
+  --largura-max: 1120px;
+  --transicao: 0.3s ease;
+  --fonte: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Tema escuro: sobrescreve apenas as variáveis de cor */
+[data-tema="escuro"] {
+  --cor-fundo: #0d1220;
+  --cor-fundo-alt: #121a2c;
+  --cor-superficie: #182238;
+  --cor-texto: #e8ecf6;
+  --cor-texto-suave: #a3adc2;
+  --cor-borda: #263252;
+  --cor-primaria: #60a5fa;
+  --cor-primaria-escura: #3b82f6;
+  --cor-secundaria: #2dd4bf;
+  --cor-erro: #f87171;
+  --cor-cabecalho: rgba(13, 18, 32, 0.85);
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --sombra-forte: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 2. RESET E BASE ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* largura inclui padding e borda */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar nas âncoras */
+  /* compensa o menu fixo para o título da seção não ficar escondido */
+  scroll-padding-top: var(--altura-cabecalho);
+}
+
+body {
+  font-family: var(--fonte);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.65;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+/* Trava a rolagem do fundo quando o menu mobile ou o modal estão abertos */
+body.sem-rolagem {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* Destaque visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-primaria);
+  outline-offset: 3px;
+}
+
+/* Link "pular para o conteúdo": fica fora da tela até receber foco */
+.pular-conteudo {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 200;
+}
+
+.pular-conteudo:focus {
+  left: 8px;
+}
+
+/* ---------- 3. COMPONENTES REUTILIZÁVEIS ---------- */
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.secao {
+  padding: 96px 0;
+}
+
+/* Seções com fundo levemente diferente para separar visualmente */
+.secao-alternada {
+  background-color: var(--cor-fundo-alt);
+  transition: background-color var(--transicao);
+}
+
+.secao-cabecalho {
+  margin-bottom: 48px;
+}
+
+.etiqueta {
+  color: var(--cor-secundaria);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.titulo-secao {
+  font-size: clamp(1.9rem, 4vw, 2.6rem); /* tamanho fluido entre mínimo e máximo */
+  line-height: 1.2;
+}
+
+.secao-descricao {
+  color: var(--cor-texto-suave);
+  margin-top: 8px;
+}
+
+.titulo-bloco {
+  font-size: 1.3rem;
+  margin: 64px 0 20px;
+}
+
+.cartao {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 28px;
+  box-shadow: var(--sombra);
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.cartao-titulo {
+  font-size: 1.15rem;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+/* Botões */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.botao {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transicao), background-color var(--transicao), box-shadow var(--transicao);
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-primaria-escura);
+}
+
+[data-tema="escuro"] .botao-primario {
+  color: #0d1220;
+}
+
+.botao-secundario {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.botao-largo {
+  width: 100%;
+}
+
+/* ---------- 4. CABEÇALHO E MENU ---------- */
+.cabecalho {
+  position: fixed; /* menu sempre visível no topo */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--altura-cabecalho);
+  background-color: var(--cor-cabecalho);
+  backdrop-filter: blur(12px); /* efeito de vidro fosco */
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  z-index: 100;
+  transition: border-color var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
+}
+
+/* Classe adicionada pelo JS quando a página é rolada */
+.cabecalho.rolado {
+  border-bottom-color: var(--cor-borda);
+  box-shadow: var(--sombra);
+}
+
+.nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-texto);
+  font-weight: 700;
+}
+
+.logo-marca {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.menu {
+  display: flex;
+  gap: 6px;
+}
+
+.menu-link {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+  transition: color var(--transicao), background-color var(--transicao);
+}
+
+.menu-link:hover {
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo-alt);
+}
+
+/* Link da seção visível no momento (classe aplicada pelo JavaScript) */
+.menu-link.ativo {
+  color: var(--cor-primaria);
+  background-color: var(--cor-fundo-alt);
+  font-weight: 700;
+}
+
+.nav-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Botão de tema */
+.botao-tema {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+
+.botao-tema:hover {
+  transform: rotate(20deg);
+}
+
+.botao-tema svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.icone-lua {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+/* Mostra a lua no tema claro e o sol no tema escuro */
+.icone-sol,
+[data-tema="escuro"] .icone-lua {
+  display: none;
+}
+
+[data-tema="escuro"] .icone-sol {
+  display: block;
+}
+
+/* Botão hambúrguer: escondido no desktop, aparece no celular */
+.botao-menu {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  background-color: var(--cor-superficie);
+  cursor: pointer;
+}
+
+.botao-menu span {
+  display: block;
+  height: 2px;
+  background-color: var(--cor-texto);
+  border-radius: 2px;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+/* Animação que transforma as 3 linhas em um "X" quando o menu está aberto */
+.botao-menu.aberto span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.botao-menu.aberto span:nth-child(2) {
+  opacity: 0;
+}
+
+.botao-menu.aberto span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 5. SEÇÕES ---------- */
+
+/* 5.1 Sobre mim */
+.secao-sobre {
+  padding-top: calc(var(--altura-cabecalho) + 72px);
+  /* fundo com brilhos suaves feitos com gradientes */
+  background:
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.12), transparent 40%),
+    radial-gradient(circle at 10% 80%, rgba(14, 165, 164, 0.1), transparent 40%);
+}
+
+/* Grid de duas colunas: texto à esquerda, foto à direita */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.titulo-principal {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+.destaque {
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo {
+  font-size: 1.25rem;
+  color: var(--cor-texto-suave);
+  font-weight: 500;
+}
+
+.apresentacao {
+  margin-top: 20px;
+  max-width: 58ch; /* limita a largura da linha para facilitar a leitura */
+}
+
+.info-pessoal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.info-pessoal div {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.info-pessoal dt {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cor-texto-suave);
+}
+
+.info-pessoal dd {
+  font-weight: 600;
+}
+
+.sobre-foto {
+  display: flex;
+  justify-content: center;
+}
+
+/* Moldura com borda em gradiente */
+.foto-moldura {
+  width: min(320px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 32% 68% 62% 38% / 42% 38% 62% 58%; /* forma orgânica */
+  padding: 6px;
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+  box-shadow: var(--sombra-forte);
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+.foto-moldura img,
+.foto-iniciais {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.foto-iniciais {
+  display: grid;
+  place-items: center;
+  background-color: var(--cor-superficie);
+  color: var(--cor-primaria);
+  font-size: 5rem;
+  font-weight: 800;
+}
+
+/* Hobbies: grade que se ajusta automaticamente ao tamanho da tela */
+.hobbies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.hobby {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-weight: 500;
+  transition: transform var(--transicao), border-color var(--transicao);
+}
+
+.hobby:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-primaria);
+}
+
+.hobby-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--cor-fundo-alt);
+  color: var(--cor-primaria);
+}
+
+
+/* Competências: três grupos lado a lado, cada um com suas etiquetas */
+.competencias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.competencia-grupo {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.competencia-grupo h3 {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  color: var(--cor-texto-suave);
+}
+
+/* 5.2 Formação */
+.formacao-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Linha do tempo: uma linha vertical com bolinhas em cada item */
+.linha-tempo {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid var(--cor-borda);
+}
+
+.linha-tempo li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+.linha-tempo li:last-child {
+  padding-bottom: 0;
+}
+
+.linha-tempo li::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria);
+  border: 3px solid var(--cor-superficie);
+  box-shadow: 0 0 0 2px var(--cor-primaria);
+}
+
+.periodo {
+  font-size: 0.85rem;
+  color: var(--cor-secundaria);
+  font-weight: 600;
+}
+
+.instituicao {
+  color: var(--cor-texto-suave);
+  font-size: 0.95rem;
+}
+
+.status {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: rgba(22, 163, 74, 0.12);
+  color: var(--cor-sucesso);
+}
+
+.lista-cursos li {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--cor-borda);
+}
+
+.lista-cursos li:first-child {
+  padding-top: 0;
+}
+
+.lista-cursos li:last-child {
+  border-bottom: none;
+}
+
+.lista-cursos span {
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.idiomas li + li {
+  margin-top: 18px;
+}
+
+.idioma-linha {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.idioma-nivel {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+}
+
+.idioma-detalhe {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+}
+
+.barra {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--cor-fundo-alt);
+  overflow: hidden;
+}
+
+/* A largura começa em 0 e o JavaScript a anima até o valor de data-nivel */
+.barra-preenchida {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+  transition: width 1.2s ease;
+}
+
+/* 5.3 Portfólio */
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao);
+}
+
+.projeto:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-forte);
+}
+
+/* Faixa colorida no topo do cartão com o número do projeto */
+.projeto-topo {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: 16px 24px;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+}
+
+.projeto:nth-child(3n + 2) .projeto-topo {
+  background: linear-gradient(135deg, var(--cor-secundaria), #6366f1);
+}
+
+.projeto:nth-child(3n + 3) .projeto-topo {
+  background: linear-gradient(135deg, #6366f1, var(--cor-primaria));
+}
+
+.projeto-corpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* faz todos os cartões terem o link alinhado no rodapé */
+  padding: 24px;
+  gap: 12px;
+}
+
+.projeto-corpo p {
+  color: var(--cor-texto-suave);
+  flex: 1;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--cor-fundo-alt);
+  color: var(--cor-primaria);
+}
+
+.projeto-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.projeto-link {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.projeto-link:hover {
+  text-decoration: underline;
+}
+
+/* 5.4 Contato */
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contato-info > p {
+  color: var(--cor-texto-suave);
+  margin: 16px 0 28px;
+}
+
+.redes li + li {
+  margin-top: 12px;
+}
+
+.redes a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cor-texto);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.redes a:hover {
+  color: var(--cor-primaria);
+}
+
+.rede-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-primaria);
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  font: inherit;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 12px 14px;
+  resize: vertical;
+  transition: border-color var(--transicao), background-color var(--transicao);
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+}
+
+/* Estados de validação (classes aplicadas pelo JavaScript) */
+.campo.invalido input,
+.campo.invalido textarea {
+  border-color: var(--cor-erro);
+}
+
+.campo.valido input,
+.campo.valido textarea {
+  border-color: var(--cor-sucesso);
+}
+
+.erro {
+  color: var(--cor-erro);
+  font-size: 0.85rem;
+  min-height: 1.2em; /* reserva espaço para a mensagem não "pular" o layout */
+}
+
+/* ---------- 6. RODAPÉ E MODAL ---------- */
+.rodape {
+  padding: 28px 0;
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.rodape-conteudo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Fundo escurecido que cobre a tela inteira */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background-color: rgba(5, 8, 16, 0.6);
+  z-index: 300;
+  animation: aparecer 0.25s ease;
+}
+
+/* O atributo hidden esconde o modal; garantimos que o display:grid não o anule */
+.modal[hidden] {
+  display: none;
+}
+
+.modal-caixa {
+  background-color: var(--cor-superficie);
+  border-radius: 20px;
+  padding: 36px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--sombra-forte);
+  animation: subir 0.3s ease;
+}
+
+.modal-caixa p {
+  color: var(--cor-texto-suave);
+  margin: 8px 0 24px;
+}
+
+.modal-icone {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  color: #fff;
+  background-color: var(--cor-sucesso);
+}
+
+/* ---------- 7. ANIMAÇÕES ---------- */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Elementos com a classe .revelar surgem suavemente ao entrar na tela.
+   A classe .js no <html> garante que, sem JavaScript, nada fique invisível. */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js .revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respeita quem prefere menos animações no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .revelar { opacity: 1; transform: none; }
+}
+
+/* ---------- 8. RESPONSIVIDADE ---------- */
+
+/* Tablet */
+@media (max-width: 960px) {
+  .formacao-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .formacao-grid .cartao:first-child {
+    grid-column: 1 / -1; /* formação acadêmica ocupa a linha inteira */
+  }
+
+  .contato-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celular: menu vira hambúrguer e as colunas viram uma só */
+@media (max-width: 768px) {
+  .secao {
+    padding: 72px 0;
+  }
+
+  .botao-menu {
+    display: flex;
+  }
+
+  .logo-texto {
+    display: none;
+  }
+
+  /* Menu escondido abaixo do cabeçalho, aparece ao clicar no hambúrguer */
+  .menu {
+    position: fixed;
+    top: var(--altura-cabecalho);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 24px 24px;
+    background-color: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+    box-shadow: var(--sombra-forte);
+    transform: translateY(-120%);
+    visibility: hidden;
+    transition: transform var(--transicao), visibility var(--transicao);
+  }
+
+  .menu.aberto {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .menu-link {
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+
+  .sobre-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .sobre-foto {
+    order: -1; /* foto aparece antes do texto no celular */
+  }
+
+  .apresentacao {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .info-pessoal,
+  .competencias {
+    text-align: left;
+  }
+
+  .botoes {
+    justify-content: center;
+  }
+
+  .formacao-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projetos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rodape-conteudo {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 400px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .cartao {
+    padding: 22px 18px;
+  }
+
+  .foto-iniciais {
+    font-size: 3.5rem;
+  }
+}
